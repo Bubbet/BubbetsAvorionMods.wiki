@@ -2,27 +2,27 @@
 After launching the server with the mod enabled for the first time it will generate folders in your {galaxy folder}/moddata.
 To add a new rank create a new lua file(text file with the .lua suffix) inside the moddata/ranks/ranks folder.
 
-## The file should look a bit like this:
-``
+### The file should look a bit like this:  
+```
 return {
-    name = "Your Rank Name Here",
+    name = "Your Rank Name Here",  
     power = 5, -- EXAMPLE NUMBERS: 0 being owner, 1 being super admin, 2 being admin, 3 being moderator, 4 being trial moderator, 5 donator -- Used when comparing power over other users
 }
-``
-## Optional contents for inside the return are:
-``
-    mail = welcome -- a reference to a previously defined mail
-    daily = {mail = welcome, seconds = 60*60*24} -- kind of the same thing as mail but happens every x seconds
-    commands = {"back"}, -- commands this rank can use, a table of strings
-    privileges = {"sectoroverview","resource_display","sectormanager","gate_founder"}, -- permissions this rank has for use in other mods, a table of strings
-    Any number of other values from addon mods -- ex: sectorManager_maxSectors = 7
-``
+```
 
-## Defining a mail:
+### Optional contents for inside the return are:  
+```
+    mail = welcome -- a reference to a previously defined mail  
+    daily = {mail = welcome, seconds = 60*60*24} -- kind of the same thing as mail but happens every x seconds  
+    commands = {"back"}, -- commands this rank can use, a table of strings  
+    privileges = {"sectoroverview","resource_display","sectormanager","gate_founder"}, -- permissions this rank has for use in other mods, a table of strings  
+    Any number of other values from addon mods -- ex: sectorManager_maxSectors = 7  
+```
+
+### Defining a mail:
 Its important to remember this file is a regular lua file which means we have full access to the games api, we're going to construct a mail object and fill it with the contents we want, this should appear prior to the final return statement.
 The api for the mail object is located here: `Steam/steamapps/common/Avorion/Documentation/Mail.html`
-
-``
+```
 local SectorTurretGenerator = include ("sectorturretgenerator")
 local stg = SectorTurretGenerator()
 local welcome = Mail()
@@ -34,13 +34,13 @@ welcome:setResources(50000,25000,15000,7500,3000,0,0) -- Iron to Avorion values
 -- for help with the sector turret generator you are going to have to look at the game files.
 welcome:addTurret(stg:generate(0, 0, 0, Rarity(RarityType.Rare), WeaponType.RawMiningLaser, Material(MaterialType.Trinium)))
 welcome:addTurret(stg:generate(0, 0, 0, Rarity(RarityType.Rare), WeaponType.RawSalvagingLaser, Material(MaterialType.Naonite)))
-``
-
+```
 # Introduction to the builtin commands:
-Commands in ranks mod are prefixed with !
+Commands in ranks mod are prefixed with `!`
 The mod uses a text parser to find when someone has said that, as its impossible to detect slash prefixed commands.
 This is what allows us to bypass the admin.xml aswell.
 Without avorion announcer, you can only invoke lua defined commands, so built in ones like kick do not work. When avorion announcer is installed if the user has permission to use the command it will rcon the command to the server. Currently this has no argument checking, meaning a moderator with the ban command could ban admins. Regular commands should properly check that.
+```
 !help - Pretty self explanatory. An in-game copy of this page.
 !adduser - Adds a user to a rank. Usage: !adduser rank in_game_name/steamid64
 !givedailymail - Force deliver daily mail of group to player. Usage: !givedailymail rank in_game_name
@@ -49,8 +49,9 @@ Without avorion announcer, you can only invoke lua defined commands, so built in
 !listusers - Lists the users of a rank, for usage with the bot. Usage: !listusers rank_name
 !reloadrank - Force the reload of a rank. Useful for updating changes to rank files during runtime. Usage: !reloadrank rank
 !removeuser - Remove user from rank. Usage: !removeuser rank in_game_name/steamid64
-!resetmail - Force the redeliver of mail to group over time. Usage: !resetmail rank -- Basically clears the mail cache on who has got their mail already, doesn't work with the default rank because default rank does not track users.
-
+!resetmail - Force the redeliver of mail to group over time. Usage: !resetmail rank -- Basically clears the mail cache on who has got their mail 
+already, doesn't work with the default rank because default rank does not track users.
+```
 # Discord Bot:
 Its a hand wrote, currently private source discord bot wrote in python that interfaces with a database populated via [heroku](https://avorionoauth2bot.herokuapp.com/) for connecting steamids to discord ids.
 I would have avoided using heroku all-together if discord bots were allowed to access connections. But that is not a endpoint for bots so i had to do this workaround, manually collecting connections via oauth2.
