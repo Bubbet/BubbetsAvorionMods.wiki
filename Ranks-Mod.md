@@ -35,7 +35,7 @@ welcome:setResources(50000,25000,15000,7500,3000,0,0) -- Iron to Avorion values
 welcome:addTurret(stg:generate(0, 0, 0, Rarity(RarityType.Rare), WeaponType.RawMiningLaser, Material(MaterialType.Trinium)))
 welcome:addTurret(stg:generate(0, 0, 0, Rarity(RarityType.Rare), WeaponType.RawSalvagingLaser, Material(MaterialType.Naonite)))
 ```
-### Using Ship In A Bottle:
+### Using [Ship In A Bottle](https://steamcommunity.com/sharedfiles/filedetails/?id=2547487699):
 UsableInventoryItem("shipinabottle.lua", Rarity(RarityType.Whateveryouwant), "Full path to xml", "Ship title when spawned")
 ```
 welcome:addItem(UsableInventoryItem("shipinabottle.lua", Rarity(RarityType.Exceptional), "C:/Users/Bubbet/AppData/Roaming/Avorion/ships/Huge Boy0.xml", "Big Boy"))
