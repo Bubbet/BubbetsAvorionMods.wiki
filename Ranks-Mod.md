@@ -1,7 +1,7 @@
 # Creating a new rank:
 After launching the server with the mod enabled for the first time it will generate folders in your {galaxy folder}/moddata.
 To add a new rank create a new lua file(text file with the .lua suffix) inside the moddata/ranks/ranks folder.
-
+You can also overwrite the default rank by naming your file `default.lua`
 ### The file should look a bit like this:  
 ```
 return {
