@@ -35,6 +35,25 @@ welcome:setResources(50000,25000,15000,7500,3000,0,0) -- Iron to Avorion values
 welcome:addTurret(stg:generate(0, 0, 0, Rarity(RarityType.Rare), WeaponType.RawMiningLaser, Material(MaterialType.Trinium)))
 welcome:addTurret(stg:generate(0, 0, 0, Rarity(RarityType.Rare), WeaponType.RawSalvagingLaser, Material(MaterialType.Naonite)))
 ```
+### Generating turrets with fixed stats:
+You're going to want to use `TurretGenerator` instead of `SectorTurretGenerator` because TurretGenerator has a `generateSeeded` function which guarantees the same turret every time.
+An important thing to note about this is that TurretGenerator does not need to be called before it can be used.
+An example of what this would look like:
+```
+local tg = include("turretgenerator")
+-- tg.generateSeeded(seed, weaponType, dps, tech, rarity, material)
+local turret = tg.generateSeeded(Seed(123), WeaponType.RawMiningLaser, 12, 5, RarityType.Common, Material(MaterialType.Iron))
+welcome:addTurret(turret)
+```
+If you wanted to fix some of the stats on your turret you can add this before the addTurret:
+```
+local weapons = {turret:getWeapons()}
+turret:clearWeapons()
+for index, weapon in pairs(weapons) do
+  weapon.stoneRawEfficiency = 0.75
+  turret:addWeapon(weapon)
+end
+```
 ### Using [Ship In A Bottle](https://steamcommunity.com/sharedfiles/filedetails/?id=2547487699):
 UsableInventoryItem("shipinabottle.lua", Rarity(RarityType.Whateveryouwant), "Full path to xml", "Ship title when spawned")
 ```
